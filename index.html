@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生まれ持った1枚と、心の盲点診断｜モーテン子</title>
+<meta name="description" content="生年月日からわかる「生まれ持ったあなたの1枚」と、今の気持ちから見る「心の盲点」。8問・約1分の診断です。">
+<meta name="theme-color" content="#2f7d72">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mint:#8fd3c3; --mint-soft:#e4f4ef; --mint-deep:#2f7d72;
+  --orange:#ef8a4c; --orange-soft:#fde9dc;
+  --cream:#fbf7ef; --paper:#fffdf8; --ink:#3b3936; --ink-soft:#6f6a63;
+  --night:#24384a; --night-2:#2f4a5e; --gold:#e9c27a;
+  --line:#e6dccb;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;
+  font-size:16px; line-height:1.8;
+  -webkit-text-size-adjust:100%;
+}
+[hidden]{display:none!important;}
+.wrap{max-width:480px;margin:0 auto;padding:0 18px 40px;}
+.mincho{font-family:"Zen Old Mincho","Hiragino Mincho ProN",serif;}
+
+/* ===== 夜空の帯 ===== */
+.sky{
+  background:var(--night);
+  background:-webkit-linear-gradient(top,#1f3243 0%,#2f4a5e 70%,#3d6a6e 100%);
+  background:linear-gradient(180deg,#1f3243 0%,#2f4a5e 70%,#3d6a6e 100%);
+  color:#fff; text-align:center; padding:28px 18px 54px; position:relative; overflow:hidden;
+}
+.sky .stars{position:absolute;left:0;top:0;width:100%;height:100%;}
+.sky .inner{position:relative;max-width:480px;margin:0 auto;}
+.brand{font-size:12px;letter-spacing:.2em;color:var(--gold);margin:0 0 6px;}
+.moon{display:block;margin:4px auto 10px;width:64px;height:64px;}
+.sky h1{font-size:25px;line-height:1.5;margin:0 0 8px;font-weight:700;}
+.sky .lead{font-size:14px;color:#dfe9ea;margin:0;}
+.wave{display:block;width:100%;height:28px;margin-top:-27px;position:relative;}
+
+/* ===== カード（紙） ===== */
+.paper{
+  background:var(--paper); border:1px solid var(--line); border-radius:14px;
+  padding:22px 18px; margin:18px 0; box-shadow:0 2px 0 rgba(0,0,0,.03);
+}
+.paper h2{
+  font-family:"Zen Old Mincho","Hiragino Mincho ProN",serif;
+  font-size:18px; margin:0 0 12px; color:var(--mint-deep); text-align:center;
+}
+.paper h2 .orn{color:var(--orange);font-size:13px;margin:0 6px;}
+.muted{color:var(--ink-soft);font-size:13px;}
+.center{text-align:center;}
+
+.meta{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;margin:0 0 14px;}
+.meta span{background:var(--mint-soft);color:var(--mint-deep);border-radius:999px;padding:3px 12px;font-size:13px;margin:0 4px;font-weight:500;}
+
+/* ===== ボタン ===== */
+.btn{
+  display:block;width:100%;border:0;border-radius:999px;cursor:pointer;
+  font-family:inherit;font-size:17px;font-weight:700;padding:15px 18px;text-align:center;
+  background:var(--orange);color:#fff;text-decoration:none;
+  box-shadow:0 4px 0 #d06f33; -webkit-appearance:none; -webkit-tap-highlight-color:transparent;
+}
+.btn:active{-webkit-transform:translateY(2px);transform:translateY(2px);box-shadow:0 2px 0 #d06f33;}
+.btn.line{font-size:16px;padding:15px 10px;background:#06c755;box-shadow:0 4px 0 #04a446;}
+.btn.line:active{box-shadow:0 2px 0 #04a446;}
+.btn.off{background:#cfc8bc;box-shadow:none;cursor:default;}
+.btn-sub{
+  display:inline-block;background:none;border:0;color:var(--mint-deep);font-family:inherit;
+  font-size:14px;text-decoration:underline;padding:8px;cursor:pointer;-webkit-appearance:none;
+}
+
+/* ===== 質問 ===== */
+.progress{height:6px;background:var(--mint-soft);border-radius:99px;overflow:hidden;margin:4px 0 8px;}
+.progress i{display:block;height:100%;width:0;background:var(--mint);-webkit-transition:width .3s;transition:width .3s;}
+.qnum{font-size:13px;color:var(--mint-deep);font-weight:700;letter-spacing:.1em;margin:0;}
+.qtext{font-family:"Zen Old Mincho","Hiragino Mincho ProN",serif;font-size:20px;line-height:1.6;margin:6px 0 18px;font-weight:700;}
+.opt{
+  display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;
+  padding:14px 14px 14px 44px;margin:0 0 12px;font-family:inherit;font-size:16px;line-height:1.6;color:var(--ink);
+  position:relative;cursor:pointer;-webkit-appearance:none;-webkit-tap-highlight-color:transparent;
+}
+.opt:before{
+  content:"";position:absolute;left:14px;top:50%;margin-top:-10px;width:18px;height:18px;border-radius:50%;
+  border:2px solid var(--mint);background:#fff;
+}
+.opt.on{border-color:var(--orange);background:var(--orange-soft);}
+.opt.on:before{border-color:var(--orange);background:var(--orange);box-shadow:inset 0 0 0 3px #fff;}
+.navrow{margin-top:8px;text-align:center;}
+
+.dob{display:-webkit-box;display:-webkit-flex;display:flex;margin:0 0 8px;}
+.dob label{display:block;-webkit-box-flex:1;-webkit-flex:1;flex:1;margin:0 4px;font-size:13px;color:var(--ink-soft);text-align:center;}
+.dob label:first-child{-webkit-box-flex:1.4;-webkit-flex:1.4;flex:1.4;margin-left:0;}
+.dob label:last-child{margin-right:0;}
+.dob select{
+  display:block;width:100%;margin-top:4px;font-family:inherit;font-size:17px;color:var(--ink);
+  padding:11px 6px;border:2px solid var(--line);border-radius:10px;background:#fff;-webkit-appearance:none;text-align:center;
+}
+.err{color:#c4532a;font-size:14px;min-height:1.4em;margin:4px 0 10px;text-align:center;}
+
+/* ===== 結果 ===== */
+.res-head{text-align:center;margin:6px 0 0;font-size:14px;color:var(--ink-soft);}
+.tarot{
+  width:150px;height:240px;margin:12px auto 14px;border-radius:12px;position:relative;
+  background:var(--night);
+  background:-webkit-linear-gradient(top,#2b4256,#1f3243);
+  background:linear-gradient(180deg,#2b4256,#1f3243);
+  box-shadow:0 6px 16px rgba(31,50,67,.25);
+  color:#fff;text-align:center;
+}
+.tarot .frame{position:absolute;left:8px;top:8px;right:8px;bottom:8px;border:1.5px solid var(--gold);border-radius:8px;}
+.tarot .num{position:absolute;left:0;right:0;top:20px;font-family:"Zen Old Mincho",serif;color:var(--gold);font-size:18px;letter-spacing:.1em;}
+.tarot svg{position:absolute;left:50%;top:62px;margin-left:-38px;width:76px;height:76px;}
+.tarot .nm{position:absolute;left:0;right:0;bottom:26px;font-family:"Zen Old Mincho",serif;font-size:19px;font-weight:700;}
+.cardline{font-family:"Zen Old Mincho","Hiragino Mincho ProN",serif;font-size:19px;text-align:center;margin:0 0 6px;font-weight:700;}
+.cardline b{color:var(--mint-deep);}
+.blurb{text-align:center;margin:0 0 4px;}
+details.calc{margin:10px 0 0;font-size:13px;color:var(--ink-soft);text-align:center;}
+details.calc summary{cursor:pointer;color:var(--mint-deep);}
+details.calc p{margin:6px 0 0;}
+
+.divider{text-align:center;margin:20px 0 14px;color:var(--gold);}
+.divider svg{width:120px;height:18px;}
+
+.blind-lead{text-align:center;margin:0;font-size:15px;color:var(--ink-soft);}
+.blind-name{
+  font-family:"Zen Old Mincho","Hiragino Mincho ProN",serif;text-align:center;font-size:30px;font-weight:700;
+  color:var(--orange);margin:2px 0 10px;letter-spacing:.06em;
+}
+.blind-text{margin:0;}
+.peek{color:var(--ink-soft);}
+
+.line-box{background:var(--mint-soft);border-radius:14px;padding:18px 16px;margin:20px 0 0;text-align:center;}
+.line-box .kw{font-size:16px;margin:0 0 4px;line-height:1.7;}
+.line-box .kw .lname{color:var(--mint-deep);font-weight:700;}
+.line-box .kw b{color:var(--orange);font-weight:700;font-size:19px;}
+.line-box .steps{font-size:13px;color:var(--ink-soft);margin:0 0 14px;}
+.line-box .soon{font-size:13px;color:var(--ink-soft);margin:8px 0 0;}
+
+ul.gets{list-style:none;padding:0;margin:0;}
+ul.gets li{position:relative;padding:0 0 10px 30px;}
+ul.gets li:before{
+  content:"";position:absolute;left:4px;top:7px;width:14px;height:14px;border-radius:50%;
+  background:var(--orange-soft);border:2px solid var(--orange);
+}
+.voice{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0;}
+.voice .stars5{color:var(--orange);letter-spacing:.15em;font-size:15px;}
+.voice p{margin:4px 0 0;}
+.voice small{display:block;margin-top:6px;color:var(--ink-soft);font-size:12px;}
+.next{text-align:center;}
+.next .date{font-family:"Zen Old Mincho",serif;font-size:21px;color:var(--mint-deep);font-weight:700;margin:0;}
+.next .why{margin:2px 0 0;font-size:14px;color:var(--ink-soft);}
+.next .seats{display:inline-block;margin-top:8px;background:var(--orange-soft);color:#b85a22;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;}
+
+.about p{margin:0 0 8px;}
+.about .first{font-family:"Zen Old Mincho","Hiragino Mincho ProN",serif;font-weight:700;color:var(--mint-deep);}
+.book{display:block;margin:0 auto 6px;width:44px;height:34px;}
+
+.foot{text-align:center;font-size:12px;color:var(--ink-soft);margin:26px 0 0;line-height:1.7;}
+.fade{-webkit-animation:fade .45s ease;animation:fade .45s ease;}
+@-webkit-keyframes fade{from{opacity:0;-webkit-transform:translateY(6px);}to{opacity:1;-webkit-transform:none;}}
+@keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+@media (prefers-reduced-motion: reduce){.fade{-webkit-animation:none;animation:none;}}
+</style>
+</head>
+<body>
+
+<header class="sky">
+  <svg class="stars" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="#fff">
+      <circle cx="30" cy="40" r="1.2" opacity=".8"/><circle cx="80" cy="110" r="1" opacity=".6"/>
+      <circle cx="140" cy="30" r="1.4" opacity=".9"/><circle cx="210" cy="70" r="1" opacity=".5"/>
+      <circle cx="260" cy="20" r="1.2" opacity=".8"/><circle cx="330" cy="60" r="1.5" opacity=".9"/>
+      <circle cx="370" cy="130" r="1" opacity=".6"/><circle cx="300" cy="160" r="1.1" opacity=".5"/>
+      <circle cx="50" cy="170" r="1.1" opacity=".5"/><circle cx="110" cy="190" r="1" opacity=".4"/>
+    </g>
+    <g fill="#e9c27a">
+      <path d="M352 96l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" opacity=".9"/>
+      <path d="M48 76l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" opacity=".8"/>
+    </g>
+  </svg>
+  <div class="inner">
+    <p class="brand">MOTENKO ・ 心の盲点を照らすタロット</p>
+    <svg class="moon" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="22" fill="#f6e3b4"/>
+      <circle cx="42" cy="26" r="20" fill="#2a4155"/>
+      <circle cx="22" cy="38" r="2.2" fill="#e9cf96"/><circle cx="17" cy="28" r="1.4" fill="#e9cf96"/>
+    </svg>
+    <h1 class="mincho">生まれ持った1枚と、<br>心の盲点診断</h1>
+    <p class="lead">あなたが生まれた日の1枚と、<br>今の気持ちが見落としているものを照らします</p>
+  </div>
+</header>
+<svg class="wave" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28V12c60 14 120 14 200 4s140-14 200 0v12z" fill="#fbf7ef"/></svg>
+
+<main class="wrap">
+
+  <!-- はじめの画面 -->
+  <section id="s-start" class="paper fade">
+    <div class="meta"><span>全8問</span><span>約1分</span></div>
+    <p class="center" style="margin:0 0 10px;">1問目は生年月日。<br>2問目からは、今の気持ちに近いほうを選んでください。</p>
+    <p class="center muted" style="margin:0 0 18px;">占いの考え方をもとに、今の心を見つめるための診断です。生年月日と答えは、このスマホの中だけで計算し、どこにも送りません。</p>
+    <button class="btn" id="b-start" type="button">診断をはじめる</button>
+    <div class="center" id="prev-wrap" hidden><button class="btn-sub" id="b-prev" type="button">前回の結果を見る</button></div>
+  </section>
+
+  <!-- 質問の画面 -->
+  <section id="s-quiz" class="paper" hidden>
+    <div class="progress"><i id="bar"></i></div>
+    <p class="qnum" id="qnum"></p>
+    <div id="qbody"></div>
+    <div class="navrow"><button class="btn-sub" id="b-back" type="button">← ひとつ前にもどる</button></div>
+  </section>
+
+  <!-- 結果の画面 -->
+  <section id="s-result" hidden>
+    <div class="paper fade">
+      <p class="res-head">生まれ持ったあなたの1枚</p>
+      <div class="tarot" aria-hidden="true">
+        <div class="frame"></div>
+        <div class="num" id="r-num"></div>
+        <svg viewBox="0 0 76 76">
+          <circle cx="38" cy="38" r="30" fill="none" stroke="#e9c27a" stroke-width="1" opacity=".5"/>
+          <circle cx="38" cy="38" r="22" fill="none" stroke="#e9c27a" stroke-width="1" stroke-dasharray="2 4"/>
+          <path d="M38 14l3 18 18 6-18 6-3 18-3-18-18-6 18-6z" fill="#e9c27a"/>
+          <circle cx="38" cy="38" r="3" fill="#24384a"/>
+        </svg>
+        <div class="nm" id="r-nm"></div>
+      </div>
+      <p class="cardline">生まれ持ったあなたの1枚は<br><b id="r-card"></b></p>
+      <p class="blurb" id="r-blurb"></p>
+      <details class="calc"><summary>計算のしかた</summary><p id="r-calc"></p></details>
+
+      <div class="divider" aria-hidden="true">
+        <svg viewBox="0 0 120 18"><path d="M0 9h46M74 9h46" stroke="#e9c27a" stroke-width="1"/><circle cx="60" cy="9" r="6" fill="#e9c27a"/><circle cx="63" cy="7" r="5.5" fill="#fffdf8"/></svg>
+      </div>
+
+      <p class="blind-lead">そして、あなたの心の盲点は…</p>
+      <p class="blind-name" id="r-type"></p>
+      <p class="blind-text" id="r-text"></p>
+
+      <div class="line-box">
+        <p class="kw">続きは<span class="lname">開運🌙月待ちの間</span>で。<br><b id="r-kw"></b>と送ってください</p>
+        <p class="steps">① 下のボタンから友だち追加　② キーワードを送る</p>
+        <a class="btn line" id="b-line" href="#">友だち追加して続きを受け取る</a>
+        <p class="soon" id="line-soon" hidden>ただいま準備中です。もうすぐ開きます🌙</p>
+      </div>
+    </div>
+
+    <div class="paper">
+      <h2><span class="orn">☽</span>登録すると届くもの<span class="orn">☾</span></h2>
+      <ul class="gets" id="gets"></ul>
+    </div>
+
+    <div class="paper" id="next-box" hidden>
+      <h2><span class="orn">☽</span>次の無料鑑定<span class="orn">☾</span></h2>
+      <div class="next">
+        <p class="date" id="next-date"></p>
+        <p class="why" id="next-why"></p>
+        <span class="seats" id="next-seats"></span>
+      </div>
+    </div>
+
+    <div class="paper" id="voice-box">
+      <h2><span class="orn">☽</span>お客様の声<span class="orn">☾</span></h2>
+      <div id="voices"></div>
+    </div>
+
+    <div class="paper about">
+      <svg class="book" viewBox="0 0 44 34" aria-hidden="true">
+        <path d="M22 6C16 2 8 2 2 4v26c6-2 14-2 20 2 6-4 14-4 20-2V4c-6-2-14-2-20 2z" fill="#fde9dc" stroke="#ef8a4c" stroke-width="1.5"/>
+        <path d="M22 6v26" stroke="#ef8a4c" stroke-width="1.5"/>
+        <path d="M7 11h10M7 16h10M27 11h10M27 16h10" stroke="#e6b79a" stroke-width="1.2"/>
+      </svg>
+      <h2>モーテン子について</h2>
+      <p class="first center">1600年前の"心の取扱説明書"で、<br>産後ママの盲点を読む占い師</p>
+      <p class="center">元・占いジプシー → 0歳児ママの占い師。<br>カードを引くのも、読み解くのも私自身です。</p>
+    </div>
+
+    <div class="center">
+      <button class="btn-sub" id="b-again" type="button">もう一度診断する</button>
+    </div>
+  </section>
+
+  <p class="foot">※この診断は占いの考え方をもとにしたもので、<br>未来を約束するものではありません。<br>心を見つめるきっかけとしてお使いください。<br>© モーテン子</p>
+</main>
+
+<script>
+/* =========================================================
+   ここから下の「設定」だけ書き換えればOKです
+   ・文字は ' ' の中に書きます（' を消さないように）
+   ・使わない欄は '' （空っぽ）にすると、ページに出ません
+   ========================================================= */
+var SETTINGS = {
+  // LINE公式アカウントの友だち追加URL（例：'https://lin.ee/xxxxxxx'）。空っぽの間は「準備中」と出ます
+  LINE_URL: '',
+
+  // GoatCounter のコード（例：'motenko'）。空っぽの間は数を測りません
+  GOATCOUNTER_CODE: '',
+
+  // 次の無料鑑定（本当の日付・人数だけ。決まっていなければ空っぽ＝表示されません）
+  NEXT_DATE: '',      // 例：'12月19日（金）'
+  NEXT_WHY: '',       // 例：'一粒万倍日。新しく始めたことが実りやすい日といわれます'
+  NEXT_SEATS: '',     // 例：'先着5名さま'
+
+  // 登録すると届くもの
+  GETS: [
+    'あなたの心の盲点の解説（結果の続き）',
+    '今夜からできる、小さな一歩',
+    '次の無料鑑定の日のご案内'
+  ],
+
+  // お客様の声（本物だけ）
+  VOICES: [
+    { text: 'とっても可愛い鑑定書ありがとうございました☺️', from: 'ココナラでいただいたご感想' }
+  ]
+};
+
+/* 心の盲点のタイプ（育児を足すときは、ここに1つ足して、各質問に選択肢を1つ足す） */
+var TYPES = {
+  chokin: {
+    name: '我慢の貯金',
+    keyword: '貯金',
+    text: 'のみこんだ「まあいいか」が、気づかないうちに少しずつ積み立てられているのかもしれません。',
+    peek: 'その貯金の行き先は…'
+  },
+  sueoki: {
+    name: '夢の据え置き',
+    keyword: '据え置き',
+    text: '「落ち着いたら」と先にのばした夢が、手つかずのまま、あなたを待っているのかもしれません。',
+    peek: 'その夢の受け取り方は…'
+  }
+};
+
+/* 2〜8問目（同点のときは、いちばん上の質問の答えで決まります） */
+var QUESTIONS = [
+  { q: '夜、ひとりになったとき、頭に浮かぶのは？', o: [
+    { t: '夫に言いたかったのに、言えなかったこと', type: 'chokin' },
+    { t: '「私、このままでいいのかな」という気持ち', type: 'sueoki' } ] },
+  { q: '「まあいいか」とのみこむことが多いのは？', o: [
+    { t: '夫とのやりとり', type: 'chokin' },
+    { t: '自分のやりたかったこと', type: 'sueoki' } ] },
+  { q: '友だちの話で、心がざわっとするのは？', o: [
+    { t: '「旦那さんが〇〇してくれた」という話', type: 'chokin' },
+    { t: '「仕事を始めた」「資格をとった」という話', type: 'sueoki' } ] },
+  { q: '今いちばん言われたい言葉は？', o: [
+    { t: '「いつもありがとう、助かってる」', type: 'chokin' },
+    { t: '「やってみたらいいよ、応援する」', type: 'sueoki' } ] },
+  { q: 'スマホでつい読んでしまうのは？', o: [
+    { t: 'ほかの家の夫婦の話', type: 'chokin' },
+    { t: '在宅のしごとや、働き方の話', type: 'sueoki' } ] },
+  { q: '「本当はこうしたい」が浮かんだら？', o: [
+    { t: '「言ったら良くない反応が返ってきそう」と不安がよぎる', type: 'chokin' },
+    { t: '「子どもがもう少し大きくなったら」と脇に置いておく', type: 'sueoki' } ] },
+  { q: '1日だけ、誰にも気をつかわなくていい日があったら？', o: [
+    { t: '何もしないで、ひとりでぼーっとしたい', type: 'chokin' },
+    { t: 'ずっとやりたかったことに手をつけたい', type: 'sueoki' } ] }
+];
+
+/* 大アルカナ22枚 */
+var CARDS = [
+  { n: '愚者', r: '0', b: 'まっさらな気持ちで、新しい扉を開けられる人' },
+  { n: '魔術師', r: 'I', b: '「やってみよう」の一歩から、道を形にしていく人' },
+  { n: '女教皇', r: 'II', b: '静かに感じとる力と、ぶれない心の軸を持つ人' },
+  { n: '女帝', r: 'III', b: '人や場所をあたたかく育てて、実らせていく人' },
+  { n: '皇帝', r: 'IV', b: '守るものを決めて、土台を築いていく人' },
+  { n: '教皇', r: 'V', b: '経験を言葉にして、誰かの道しるべになれる人' },
+  { n: '恋人', r: 'VI', b: '心が動くほうを選び、つながりを大切にする人' },
+  { n: '戦車', r: 'VII', b: '決めたら、まっすぐ前へ進んでいける人' },
+  { n: '力', r: 'VIII', b: 'やわらかさの中に、しなやかな強さを持つ人' },
+  { n: '隠者', r: 'IX', b: 'ひとりの時間に、自分だけの答えを見つける人' },
+  { n: '運命の輪', r: 'X', b: '流れの変わり目を感じて、波に乗れる人' },
+  { n: '正義', r: 'XI', b: '物事をまっすぐ見て、バランスを整えられる人' },
+  { n: '吊るされた男', r: 'XII', b: '立ち止まった時間を、新しい見方に変えられる人' },
+  { n: '死神', r: 'XIII', b: '終わりを受け入れて、新しく始め直せる人' },
+  { n: '節制', r: 'XIV', b: 'ちがうもの同士を、ちょうどよく混ぜ合わせられる人' },
+  { n: '悪魔', r: 'XV', b: '「好き」「欲しい」に正直で、深くのめりこめる人' },
+  { n: '塔', r: 'XVI', b: '思いこみの壁を崩して、本当の気持ちに気づける人' },
+  { n: '星', r: 'XVII', b: '暗いときにも、希望を見つけて灯し続けられる人' },
+  { n: '月', r: 'XVIII', b: '目に見えない気持ちの揺れを、こまやかに感じとれる人' },
+  { n: '太陽', r: 'XIX', b: 'そこにいるだけで、まわりを明るくできる人' },
+  { n: '審判', r: 'XX', b: '大事な合図に気づいて、もう一度立ち上がれる人' },
+  { n: '世界', r: 'XXI', b: 'ひとつの円を描ききって、次の世界へ進める人' }
+];
+/* ========== 設定はここまで ========== */
+
+(function () {
+  var STORE = 'motenko-shindan-v1';
+  var TOTAL = QUESTIONS.length + 1;
+  var step = 0;          // 0 = 生年月日、1〜 = 気持ちの質問
+  var dob = null;        // {y,m,d}
+  var answers = [];      // 質問ごとの type
+  var started = false;
+
+  function $(id) { return document.getElementById(id); }
+  function show(id) {
+    var ids = ['s-start', 's-quiz', 's-result'];
+    for (var i = 0; i < ids.length; i++) { $(ids[i]).hidden = (ids[i] !== id); }
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* ---- 計測（GoatCounter） ---- */
+  if (SETTINGS.GOATCOUNTER_CODE) {
+    var gs = document.createElement('script');
+    gs.async = true;
+    gs.src = 'https://gc.zgo.at/count.js';
+    gs.setAttribute('data-goatcounter', 'https://' + SETTINGS.GOATCOUNTER_CODE + '.goatcounter.com/count');
+    document.head.appendChild(gs);
+  }
+  function track(name, title) {
+    try {
+      if (window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({ path: name, title: title || name, event: true });
+      }
+    } catch (e) {}
+  }
+
+  /* ---- バースカードの計算 ---- */
+  function digitSum(n) {
+    var s = String(n), t = 0;
+    for (var i = 0; i < s.length; i++) { t += parseInt(s.charAt(i), 10); }
+    return t;
+  }
+  function plusJoin(n) { return String(n).split('').join('+'); }
+  function ageOf(y, m, d) {
+    var now = new Date();
+    var a = now.getFullYear() - y;
+    var mm = now.getMonth() + 1, dd = now.getDate();
+    if (mm < m || (mm === m && dd < d)) { a--; }
+    return a;
+  }
+  function birthCard(y, m, d) {
+    var total = y + m + d;
+    var n = digitSum(total);
+    var steps = [y + '+' + m + '+' + d + '=' + total, plusJoin(total) + '=' + n];
+    while (n > 22) { var n2 = digitSum(n); steps.push(plusJoin(n) + '=' + n2); n = n2; }
+    var age = ageOf(y, m, d);
+    var idx, note = '';
+    if (n === 22) {
+      idx = 0; note = '22は0番の「愚者」になります。';
+    } else if (n >= 10) {
+      var small = digitSum(n);
+      steps.push(plusJoin(n) + '=' + small);
+      if (age >= 40) { idx = n; note = '「' + CARDS[n].n + '」と「' + CARDS[small].n + '」の2枚のうち、40才からは数の大きいほうの1枚です。'; }
+      else { idx = small; note = '「' + CARDS[small].n + '」と「' + CARDS[n].n + '」の2枚のうち、40才までは数の小さいほうの1枚です。'; }
+    } else {
+      idx = n;
+    }
+    return { idx: idx, calc: steps.join(' → ') + (note ? '<br>' + note : '') };
+  }
+
+  /* ---- 生年月日 ---- */
+  function options(from, to, sel, suffix) {
+    var h = '<option value="">--</option>';
+    if (from <= to) { for (var i = from; i <= to; i++) { h += '<option value="' + i + '"' + (i === sel ? ' selected' : '') + '>' + i + suffix + '</option>'; } }
+    else { for (var j = from; j >= to; j--) { h += '<option value="' + j + '"' + (j === sel ? ' selected' : '') + '>' + j + suffix + '</option>'; } }
+    return h;
+  }
+  function renderDob() {
+    var thisYear = new Date().getFullYear();
+    var y = dob ? dob.y : null, m = dob ? dob.m : null, d = dob ? dob.d : null;
+    var html = '<p class="qtext">あなたの生年月日を教えてください</p>' +
+      '<div class="dob">' +
+      '<label>年<select id="dob-y">' + options(thisYear - 12, 1940, y, '') + '</select></label>' +
+      '<label>月<select id="dob-m">' + options(1, 12, m, '') + '</select></label>' +
+      '<label>日<select id="dob-d">' + options(1, 31, d, '') + '</select></label>' +
+      '</div>' +
+      '<p class="err" id="dob-err"></p>' +
+      '<button class="btn" id="dob-next" type="button">次へ</button>' +
+      '<p class="muted center" style="margin:12px 0 0;">生まれ持った1枚（バースカード）を出すのに使います。</p>';
+    $('qbody').innerHTML = html;
+    $('dob-next').onclick = function () {
+      var yy = parseInt($('dob-y').value, 10), mm2 = parseInt($('dob-m').value, 10), dd2 = parseInt($('dob-d').value, 10);
+      if (!yy || !mm2 || !dd2) { $('dob-err').innerHTML = '年・月・日をすべて選んでください'; return; }
+      var dt = new Date(yy, mm2 - 1, dd2);
+      if (dt.getMonth() !== mm2 - 1) { $('dob-err').innerHTML = 'その日付はありません。もう一度選んでください'; return; }
+      if (dt.getTime() > new Date().getTime()) { $('dob-err').innerHTML = '未来の日付は選べません'; return; }
+      dob = { y: yy, m: mm2, d: dd2 };
+      step = 1; render();
+    };
+  }
+
+  /* ---- 質問 ---- */
+  function renderQuestion() {
+    var q = QUESTIONS[step - 1];
+    var html = '<p class="qtext">' + esc(q.q) + '</p>';
+    for (var i = 0; i < q.o.length; i++) {
+      var on = answers[step - 1] === i ? ' on' : '';
+      html += '<button type="button" class="opt' + on + '" data-i="' + i + '">' + esc(q.o[i].t) + '</button>';
+    }
+    $('qbody').innerHTML = html;
+    var btns = $('qbody').getElementsByTagName('button');
+    for (var k = 0; k < btns.length; k++) {
+      btns[k].onclick = function () {
+        var i2 = parseInt(this.getAttribute('data-i'), 10);
+        answers[step - 1] = i2;
+        var all = $('qbody').getElementsByTagName('button');
+        for (var a = 0; a < all.length; a++) { all[a].className = 'opt' + (a === i2 ? ' on' : ''); }
+        setTimeout(function () {
+          if (step < QUESTIONS.length) { step++; render(); }
+          else { finish(); }
+        }, 260);
+      };
+    }
+  }
+
+  function render() {
+    show('s-quiz');
+    $('qnum').innerHTML = 'Q' + (step + 1) + ' / ' + TOTAL;
+    $('bar').style.width = Math.round((step / TOTAL) * 100) + '%';
+    $('qbody').className = '';
+    void $('qbody').offsetWidth;
+    $('qbody').className = 'fade';
+    $('b-back').style.visibility = 'visible';
+    if (step === 0) { renderDob(); } else { renderQuestion(); }
+  }
+
+  /* ---- 判定 ---- */
+  function decideType() {
+    var count = {}, order = [], i, t;
+    for (i = 0; i < QUESTIONS.length; i++) {
+      t = QUESTIONS[i].o[answers[i]].type;
+      if (count[t] === undefined) { count[t] = 0; order.push(t); }
+      count[t]++;
+    }
+    var best = null, bestN = -1, tie = false;
+    for (i = 0; i < order.length; i++) {
+      if (count[order[i]] > bestN) { best = order[i]; bestN = count[order[i]]; tie = false; }
+      else if (count[order[i]] === bestN) { tie = true; }
+    }
+    if (tie) {
+      var first = QUESTIONS[0].o[answers[0]].type;
+      if (count[first] === bestN) { best = first; }
+    }
+    return best;
+  }
+
+  function finish() {
+    var bc = birthCard(dob.y, dob.m, dob.d);
+    var type = decideType();
+    var res = { card: bc.idx, calc: bc.calc, type: type };
+    try { localStorage.setItem(STORE, JSON.stringify(res)); } catch (e) {}
+    track('shindan-finish-' + type, '診断を終えた（' + TYPES[type].name + '）');
+    showResult(res);
+  }
+
+  function showResult(res) {
+    var c = CARDS[res.card], t = TYPES[res.type];
+    if (!c || !t) { show('s-start'); return; }
+    $('r-num').innerHTML = esc(c.r);
+    $('r-nm').innerHTML = esc(c.n);
+    $('r-card').innerHTML = '『' + esc(c.n) + '』';
+    $('r-blurb').innerHTML = esc(c.b);
+    $('r-calc').innerHTML = res.calc;
+    $('r-type').innerHTML = esc(t.name);
+    $('r-text').innerHTML = esc(t.text) + '<br><span class="peek">' + esc(t.peek) + '</span>';
+    $('r-kw').innerHTML = '「' + esc(t.keyword) + '」';
+    var lb = $('b-line');
+    if (SETTINGS.LINE_URL) {
+      lb.className = 'btn line'; lb.href = SETTINGS.LINE_URL; $('line-soon').hidden = true;
+      lb.onclick = function (ev) {
+        var url = SETTINGS.LINE_URL;
+        track('line-click-' + res.type, 'LINEのボタンを押した（' + t.name + '）');
+        if (ev && ev.preventDefault) { ev.preventDefault(); }
+        setTimeout(function () { window.location.href = url; }, 350);
+        return false;
+      };
+    } else {
+      lb.className = 'btn off'; lb.removeAttribute('href'); $('line-soon').hidden = false;
+      lb.onclick = function () { return false; };
+    }
+    show('s-result');
+  }
+
+  /* ---- ページの固定部分 ---- */
+  function fillStatic() {
+    var g = '';
+    for (var i = 0; i < SETTINGS.GETS.length; i++) { g += '<li>' + esc(SETTINGS.GETS[i]) + '</li>'; }
+    $('gets').innerHTML = g;
+
+    if (SETTINGS.NEXT_DATE) {
+      $('next-box').hidden = false;
+      $('next-date').innerHTML = esc(SETTINGS.NEXT_DATE);
+      $('next-why').innerHTML = esc(SETTINGS.NEXT_WHY);
+      $('next-why').hidden = !SETTINGS.NEXT_WHY;
+      $('next-seats').innerHTML = esc(SETTINGS.NEXT_SEATS);
+      $('next-seats').hidden = !SETTINGS.NEXT_SEATS;
+    }
+
+    if (SETTINGS.VOICES.length) {
+      var v = '';
+      for (var j = 0; j < SETTINGS.VOICES.length; j++) {
+        v += '<div class="voice"' + (j ? ' style="margin-top:10px;"' : '') + '><span class="stars5">★★★★★</span>' +
+          '<p>' + esc(SETTINGS.VOICES[j].text) + '</p><small>' + esc(SETTINGS.VOICES[j].from) + '　※個人の感想です</small></div>';
+      }
+      $('voices').innerHTML = v;
+    } else {
+      $('voice-box').hidden = true;
+    }
+
+    try {
+      var saved = JSON.parse(localStorage.getItem(STORE) || 'null');
+      if (saved && CARDS[saved.card] && TYPES[saved.type]) { $('prev-wrap').hidden = false; }
+    } catch (e) {}
+  }
+
+  /* ---- ボタン ---- */
+  $('b-start').onclick = function () {
+    step = 0; answers = []; dob = null;
+    if (!started) { started = true; track('shindan-start', '診断をはじめた'); }
+    render();
+  };
+  $('b-back').onclick = function () {
+    if (step === 0) { show('s-start'); return; }
+    step--; render();
+  };
+  $('b-again').onclick = function () {
+    step = 0; answers = []; dob = null; render();
+  };
+  $('b-prev').onclick = function () {
+    try {
+      var saved = JSON.parse(localStorage.getItem(STORE) || 'null');
+      if (saved) { showResult(saved); }
+    } catch (e) {}
+  };
+
+  fillStatic();
+})();
+</script>
+</body>
+</html>
